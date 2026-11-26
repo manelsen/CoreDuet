@@ -18,12 +18,18 @@ jobs:
           mkdir -p results/env
           curl -fsSL https://play.bohrium.com/install.sh | bash >/dev/null 2>&1 || true
           export PATH="$HOME/.local/bin:$PATH"
-          playground task download --challenge-id "$C" --out /tmp/chal > results/env/download.txt 2>&1 || true
-          sed -i -E 's/asp_[A-Za-z0-9._-]+/asp_***/g' results/env/download.txt
-          (cd /tmp/chal && find . -type f | sort) > results/env/files.txt 2>&1 || true
-          find /tmp/chal -name 'frozen_upstream_manifest.json' -exec cp {} results/env/ \; || true
-          find /tmp/chal -name 'config.json' -path '*environment*' -exec cp {} results/env/config.json \; || true
-          find /tmp/chal -name 'resources.yaml' -exec cp {} results/env/ \; || true
+          { playground arm --help; echo ===; playground arm fetch --help; } > results/env/arm_help.txt 2>&1 || true
+          mkdir -p /tmp/arm && cd /tmp/arm
+          for a in "arm:2611.000260v1" "ARMI:2611.000260v1" "2611.000260v1"; do
+            echo "=== $a" >> $GITHUB_WORKSPACE/results/env/arm.txt
+            playground arm fetch "$a" --out "/tmp/arm/x" >> $GITHUB_WORKSPACE/results/env/arm.txt 2>&1 && break
+            playground arm "$a" --out "/tmp/arm/x" >> $GITHUB_WORKSPACE/results/env/arm.txt 2>&1 && break
+          done
+          cd $GITHUB_WORKSPACE
+          (find /tmp/arm -type f | sort) > results/env/arm_files.txt 2>&1 || true
+          find /tmp/arm -name 'frozen_upstream_manifest.json' -exec cp {} results/env/ \; || true
+          cp /tmp/chal/challenge.json /tmp/chal/config.json results/env/ 2>/dev/null || true
+          sed -i -E 's/asp_[A-Za-z0-9._-]+/asp_***/g' results/env/*.txt || true
       - name: Commitar
         run: |
           git config user.name "github-actions[bot]"
