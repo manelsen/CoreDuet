@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: chain-core32
@@ -21,7 +22,7 @@ env:
 jobs:
   chain:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 350
     env:
       PLAYGROUND_TOKEN: ${{ secrets.PLAYGROUND_TOKEN }}
     defaults:
@@ -32,7 +33,8 @@ jobs:
 
       - name: Ler a tentativa atual e decidir
         run: |
-          rm -f /tmp/next
+          git pull -q --rebase origin main || true
+          rm -f /tmp/next /tmp/watch /tmp/redispatch
           python3 .github/scripts/chain.py
 
       - uses: actions/setup-node@v4
@@ -56,6 +58,20 @@ jobs:
             2>&1 | tee "results/$v.log"
           id=$(grep -m1 -oE '"attempt_id": *"?[0-9]+' "results/$v.log" | grep -oE '[0-9]+$' || true)
           echo "$id" > "results/$v.attempt"
+          echo "$v" > /tmp/watch
+
+      - name: Acompanhar até o score final
+        run: |
+          test -f /tmp/watch || exit 0
+          v=$(cat /tmp/watch); id=$(cat "results/$v.attempt")
+          test -n "$id" || exit 0
+          for i in $(seq 1 330); do
+            curl -sS "https://play.bohrium.com/api/attempts/$id" -o /tmp/att.json || true
+            st=$(python3 -c 'import json;d=json.load(open("/tmp/att.json"));s=(d.get("scoringState") or {}).get("state") or "";print(d.get("status","?"),d.get("score"),s)' 2>/dev/null || echo "? ? ?")
+            echo "[$(date -u +%H:%M:%S)] $v #$id $st"
+            case "$st" in *final*|scored*|failed*|evaluation_error*|rejected*) cp /tmp/att.json "results/$v.final.json"; touch /tmp/redispatch; break;; esac
+            sleep 60
+          done
 
       - name: Commitar
         if: always()
@@ -64,6 +80,14 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add results/ submissions/queue.txt
           git diff --cached --quiet && exit 0
-          git commit -qm "chain: $(cat /tmp/next 2>/dev/null || echo atualização)"
+          git commit -qm "chain: $(cat /tmp/watch 2>/dev/null || echo atualização)"
           git pull -q --rebase || true
           git push
+
+      - name: Rodar de novo para decidir a próxima
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f /tmp/redispatch || exit 0
+          gh workflow run chain.yml --ref main -R "$GITHUB_REPOSITORY"

@@ -11,6 +11,7 @@ if not os.path.exists(fin):
     st = str(d.get('status')); state = str((d.get('scoringState') or {}).get('state') or '')
     print(f'{v} #{aid} status={st} state={state} score={d.get("score")}', flush=True)
     if not (state == 'final' or st in ('scored', 'failed', 'evaluation_error', 'rejected')):
+        open('/tmp/watch', 'w').write(v)
         raise SystemExit
     json.dump(d, open(fin, 'w'), indent=1)
 d = json.load(open(fin))
