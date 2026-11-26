@@ -1,0 +1,24 @@
+name: leaderboard-core32
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ler placar
+        run: |
+          C=lean-4-verification-rh-fast-sub-pillar-32-curve-dv-48a58707
+          mkdir -p results/lb
+          for p in "challenges/$C" "challenges/$C/leaderboard" "challenges/$C/attempts?limit=50" "leaderboard?challengeId=$C" "attempts?challengeId=$C&limit=50"; do
+            f=results/lb/$(echo "$p" | tr '/?&=' '____').json
+            curl -sS -m 30 "https://play.bohrium.com/api/$p" -o "$f" -w "$p %{http_code}\n" || true
+          done
+          ls -la results/lb
+      - name: Commitar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/lb && git commit -qm "placar core32" && git pull -q --rebase && git push || true
