@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versão do pacote (ex: v10)'
+        description: 'Versão do pacote (ex: v11)'
         required: true
         type: string
       drive_file_id:
@@ -23,9 +23,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  submit-and-watch:
+  submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 15
     env:
       PLAYGROUND_TOKEN: ${{ secrets.PLAYGROUND_TOKEN }}
       CHALLENGE_ID: lean-4-verification-rh-fast-sub-pillar-32-curve-dv-48a58707
@@ -106,19 +106,3 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "results(gemini): ${{ steps.pkg.outputs.version }} (#${{ steps.submit.outputs.attempt_id }})"
           git push
-
-      - name: Watch attempt until final score
-        if: steps.submit.outputs.attempt_id != ''
-        run: |
-          ID="${{ steps.submit.outputs.attempt_id }}"
-          while true; do
-            RES=$(curl -sS "https://play.bohrium.com/api/attempts/$ID" | python3 -c 'import sys,json,datetime; d=json.load(sys.stdin); st=d.get("status","?"); sc=d.get("score",0); state=(d.get("scoringState") or {}).get("state") or st; ts=datetime.datetime.now().strftime("%H:%M:%S"); print(f"[{ts}] attempt {d.get(\"id\")} · {st} · score {sc} ({state})"); (print(f"FINAL|{st}|{sc}|{state}") if (state=="final" or st in ("scored","failed","evaluation_error")) else None)')
-            echo "$RES" | grep -v '^FINAL|'
-            if echo "$RES" | grep -q '^FINAL|'; then
-              LINE=$(echo "$RES" | grep '^FINAL|')
-              echo "- **Resultado:** \`$LINE\`" >> "$GITHUB_STEP_SUMMARY"
-              echo "- **API:** https://play.bohrium.com/api/attempts/$ID" >> "$GITHUB_STEP_SUMMARY"
-              break
-            fi
-            sleep 30
-          done
