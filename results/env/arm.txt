@@ -1,0 +1,9 @@
+=== arm:2611.000260v1
+error: /tmp/arm/arm:2611.000260v1 不是 playground arm get 检出的目录(没有 .git)
+error: unknown command: arm arm:2611.000260v1
+=== ARMI:2611.000260v1
+error: /tmp/arm/ARMI:2611.000260v1 不是 playground arm get 检出的目录(没有 .git)
+error: unknown command: arm ARMI:2611.000260v1
+=== 2611.000260v1
+error: /tmp/arm/2611.000260v1 不是 playground arm get 检出的目录(没有 .git)
+error: unknown command: arm 2611.000260v1

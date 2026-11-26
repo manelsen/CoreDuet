@@ -1,0 +1,19 @@
+Playground CLI 0.1.58
+
+Usage:
+  playground arm get <arm-id> [--out DIR] [--paths PREFIX,...]
+  playground arm fetch [DIR]
+
+Fetch a challenge or a published submission by its ARMI id, e.g.
+arm:<challenge>/<submitter>@<12-hex>. Requires git >= 2.31 (playground doctor checks it).
+
+===
+Playground CLI 0.1.58
+
+Usage:
+  playground arm fetch [DIR]
+
+Runs git fetch --prune origin inside a directory created by 'playground arm get',
+passing credentials the same way. The checkout itself is never changed. If the
+platform answers with the login-required notice, prints how to log in again.
+
