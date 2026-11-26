@@ -1,0 +1,78 @@
+name: submit-core32
+
+on:
+  push:
+    paths: ["submissions/*.zip"]
+
+permissions:
+  contents: write
+
+# Uma submissão por vez; nunca cancela uma que já começou.
+concurrency:
+  group: submit-core32
+  cancel-in-progress: false
+
+env:
+  CHALLENGE_ID: lean-4-verification-rh-fast-sub-pillar-32-curve-dv-48a58707
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      PLAYGROUND_TOKEN: ${{ secrets.PLAYGROUND_TOKEN }}
+    defaults:
+      run:
+        shell: bash  # bash -eo pipefail: falha do submit não some atrás do tee
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Instalar playground CLI
+        run: |
+          curl -fsSL https://play.bohrium.com/install.sh | bash
+          # se o npm -g falhar por permissão, o instalador usa ~/.local
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Conferir autenticação
+        run: |
+          test -n "$PLAYGROUND_TOKEN" || { echo "Secret PLAYGROUND_TOKEN ausente"; exit 1; }
+          # o Actions já mascara o secret; a redação é uma segunda trava
+          playground auth status 2>&1 | sed -E 's/asp_[A-Za-z0-9._-]+/asp_***/g'
+
+      - name: Submeter zips novos
+        run: |
+          before="${{ github.event.before }}"
+          if [[ -z "$before" || "$before" =~ ^0+$ ]]; then
+            files=$(git show --name-only --diff-filter=AM --format= HEAD -- 'submissions/*.zip')
+          else
+            files=$(git diff --name-only --diff-filter=AM "$before" HEAD -- 'submissions/*.zip')
+          fi
+          test -n "$files" || { echo "Nenhum zip novo."; exit 0; }
+          mkdir -p results
+          for z in $files; do
+            v=$(basename "$z" .zip)
+            trace="submissions/$v.jsonl"
+            test -f "$trace" || { echo "Falta $trace (trace JSONL da sessão)"; exit 1; }
+            rm -rf out && mkdir -p out
+            unzip -q "$z" -d out
+            find out -type f ! -name '*.lean' -delete
+            find out -type f -name 'lakefile.lean' -delete
+            test -f out/proof/Solution.lean || { echo "$z não tem proof/Solution.lean na raiz"; exit 1; }
+            echo "== $v: $(find out -name '*.lean' | wc -l) arquivos .lean"
+            playground submit --challenge-id "$CHALLENGE_ID" --outputs out --trace "$trace" --dry-run
+            playground submit --challenge-id "$CHALLENGE_ID" --outputs out --trace "$trace" \
+              2>&1 | tee "results/$v.log"
+          done
+
+      - name: Commitar resultados
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git diff --cached --quiet && exit 0
+          git commit -m "results: ${{ github.sha }}"
+          git push
