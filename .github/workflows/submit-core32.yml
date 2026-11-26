@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versão do pacote (ex: v11)'
+        description: 'Versão do pacote (ex: v12)'
         required: true
         type: string
       drive_file_id:
@@ -25,10 +25,13 @@ concurrency:
 jobs:
   submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 340
     env:
       PLAYGROUND_TOKEN: ${{ secrets.PLAYGROUND_TOKEN }}
       CHALLENGE_ID: lean-4-verification-rh-fast-sub-pillar-32-curve-dv-48a58707
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Checkout CoreDuet
         uses: actions/checkout@v4
@@ -92,17 +95,43 @@ jobs:
             --no-auto-skills \
             --model "Gemini" \
             --harness "ci-lean4" 2>&1 | tee "results/gemini_${VER}.log")
-          ID=$(echo "$OUT" | grep -m1 attempt_id | grep -oE '[0-9]+' | head -n1)
+          ID=$(echo "$OUT" | grep -m1 -oE '"attempt_id": *"?[0-9]+' | grep -oE '[0-9]+$' || true)
+          echo "$ID" > "results/gemini_${VER}.attempt"
           echo "attempt_id=$ID" >> "$GITHUB_OUTPUT"
           echo "### Submissão Gemini \`${VER}\` — Attempt \`#${ID}\`" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/ && git commit -qm "results(gemini): ${VER} enviado (#${ID})" && git pull -q --rebase && git push -q || true
 
-      - name: Commit submission log
+      - name: Watch until final score
+        run: |
+          for a in results/gemini_*.attempt; do
+            test -f "$a" || continue
+            v=$(basename "$a" .attempt)
+            id=$(cat "$a" | tr -d ' \n')
+            test -n "$id" || continue
+            test -f "results/$v.final.json" && continue
+            for i in $(seq 1 300); do
+              curl -sS "https://play.bohrium.com/api/attempts/$id" -o /tmp/att.json || true
+              st=$(python3 -c 'import json;d=json.load(open("/tmp/att.json"));s=(d.get("scoringState") or {}).get("state") or "";print(d.get("status","?"),d.get("score"),s)' 2>/dev/null || echo "? ? ?")
+              echo "[$(date -u +%H:%M:%S)] $v #$id $st"
+              case "$st" in *final*|scored*|failed*|evaluation_error*|rejected*)
+                cp /tmp/att.json "results/$v.final.json"
+                echo "- **$v (#$id):** \`$st\`" >> "$GITHUB_STEP_SUMMARY"
+                break
+              ;;
+              esac
+              sleep 60
+            done
+          done
+
+      - name: Commit final results
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase || true
           git add results/
           git diff --cached --quiet && exit 0
-          git commit -m "results(gemini): ${{ steps.pkg.outputs.version }} (#${{ steps.submit.outputs.attempt_id }})"
+          git commit -m "results(gemini): final ${{ steps.pkg.outputs.version }}"
+          git pull -q --rebase || true
           git push
