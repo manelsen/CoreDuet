@@ -13,17 +13,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Sondar CLI e API
+      - name: Baixar o ambiente do desafio
         run: |
           mkdir -p results/env
           curl -fsSL https://play.bohrium.com/install.sh | bash >/dev/null 2>&1 || true
           export PATH="$HOME/.local/bin:$PATH"
-          { playground --help; for c in challenge challenges pull download fetch get env environment dataset datasets resources; do echo "=== $c"; playground $c --help; done; } > results/env/cli_help.txt 2>&1 || true
-          for p in "challenges/$C/resources" "challenges/$C/environment" "challenges/$C/files" "challenges/$C/manifest" "challenges/$C/download" "challenges/$C/bundle" "datasets/paper2arm-task-lean-4-verification-rh-fas-65dbeb1a" "protocol"; do
-            f=results/env/$(echo "$p" | tr '/?&=' '____').out
-            curl -sS -m 30 -H "Authorization: Bearer $PLAYGROUND_TOKEN" "https://play.bohrium.com/api/$p" -o "$f" -w "$p %{http_code}\n" >> results/env/http.txt || true
-          done
-          sed -i -E 's/asp_[A-Za-z0-9._-]+/asp_***/g' results/env/* || true
+          playground task download --challenge-id "$C" --out /tmp/chal > results/env/download.txt 2>&1 || true
+          sed -i -E 's/asp_[A-Za-z0-9._-]+/asp_***/g' results/env/download.txt
+          (cd /tmp/chal && find . -type f | sort) > results/env/files.txt 2>&1 || true
+          find /tmp/chal -name 'frozen_upstream_manifest.json' -exec cp {} results/env/ \; || true
+          find /tmp/chal -name 'config.json' -path '*environment*' -exec cp {} results/env/config.json \; || true
+          find /tmp/chal -name 'resources.yaml' -exec cp {} results/env/ \; || true
       - name: Commitar
         run: |
           git config user.name "github-actions[bot]"
