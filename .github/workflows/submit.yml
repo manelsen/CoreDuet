@@ -18,6 +18,7 @@ env:
 jobs:
   submit:
     runs-on: ubuntu-latest
+    timeout-minutes: 340
     env:
       PLAYGROUND_TOKEN: ${{ secrets.PLAYGROUND_TOKEN }}
     defaults:
@@ -65,6 +66,26 @@ jobs:
             playground submit --challenge-id "$CHALLENGE_ID" --outputs out --trace "$trace" --dry-run
             playground submit --challenge-id "$CHALLENGE_ID" --outputs out --trace "$trace" \
               2>&1 | tee "results/$v.log"
+            id=$(grep -m1 -oE '"attempt_id": *"?[0-9]+' "results/$v.log" | grep -oE '[0-9]+$' || true)
+            echo "$id" > "results/$v.attempt"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add results/ && git commit -qm "results: $v enviado (#$id)" && git pull -q --rebase && git push -q || true
+          done
+
+      - name: Acompanhar até o score final
+        run: |
+          for a in results/*.attempt; do
+            v=$(basename "$a" .attempt); id=$(cat "$a")
+            test -n "$id" || continue
+            test -f "results/$v.final.json" && continue
+            for i in $(seq 1 300); do
+              curl -sS "https://play.bohrium.com/api/attempts/$id" -o /tmp/att.json || true
+              st=$(python3 -c 'import json;d=json.load(open("/tmp/att.json"));s=(d.get("scoringState") or {}).get("state") or "";print(d.get("status","?"),d.get("score"),s)' 2>/dev/null || echo "? ? ?")
+              echo "[$(date -u +%H:%M:%S)] $v #$id $st"
+              case "$st" in *final*|scored*|failed*|evaluation_error*|rejected*) cp /tmp/att.json "results/$v.final.json"; break;; esac
+              sleep 60
+            done
           done
 
       - name: Commitar resultados
@@ -75,4 +96,5 @@ jobs:
           git add results/
           git diff --cached --quiet && exit 0
           git commit -m "results: ${{ github.sha }}"
+          git pull -q --rebase || true
           git push
