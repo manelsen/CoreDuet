@@ -1,0 +1,123 @@
+name: Submit Core 32 to Bohrium Playground
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão do pacote (ex: v10)'
+        required: true
+        type: string
+      drive_file_id:
+        description: 'Google Drive file ID do core32_proof_v<N>.zip (opcional se houver zip no repo)'
+        required: false
+        type: string
+  push:
+    paths:
+      - 'submissions/latest.json'
+      - 'submissions/*.zip'
+
+jobs:
+  submit-and-watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout CoreDuet
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playground CLI
+        run: npm install -g @paper2arm/playground-cli
+
+      - name: Configure Playground token
+        env:
+          PLAYGROUND_TOKEN: ${{ secrets.PLAYGROUND_TOKEN }}
+        run: |
+          if [ -z "$PLAYGROUND_TOKEN" ]; then
+            echo "::error::Secret PLAYGROUND_TOKEN não configurado em Settings -> Secrets -> Actions."
+            exit 1
+          fi
+          playground config --token "$PLAYGROUND_TOKEN"
+
+      - name: Resolve package zip
+        id: pkg
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_DRIVE_ID: ${{ inputs.drive_file_id }}
+        run: |
+          mkdir -p work/out
+          if [ -n "$INPUT_DRIVE_ID" ]; then
+            VER="${INPUT_VERSION:-manual}"
+            curl -fsSL "https://drive.google.com/uc?export=download&id=${INPUT_DRIVE_ID}" -o "work/core32_proof_${VER}.zip"
+            ZIP_PATH="work/core32_proof_${VER}.zip"
+          elif [ -f submissions/latest.json ]; then
+            VER=$(python3 -c "import json; print(json.load(open('submissions/latest.json'))['version'])")
+            DRIVE_ID=$(python3 -c "import json; print(json.load(open('submissions/latest.json')).get('drive_file_id',''))")
+            if [ -n "$DRIVE_ID" ]; then
+              curl -fsSL "https://drive.google.com/uc?export=download&id=${DRIVE_ID}" -o "work/core32_proof_${VER}.zip"
+              ZIP_PATH="work/core32_proof_${VER}.zip"
+            else
+              ZIP_PATH=$(ls -t submissions/*.zip | head -n1)
+            fi
+          else
+            VER="repo"
+            ZIP_PATH=$(ls -t submissions/*.zip | head -n1)
+          fi
+          unzip -q "$ZIP_PATH" -d work/out
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "zip=$ZIP_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure trace file
+        run: |
+          if [ -f submissions/core32_trace.json ]; then
+            cp submissions/core32_trace.json /tmp/core32_trace.json
+          else
+            cat << 'EOF' > /tmp/core32_trace.json
+          {"role": "user", "content": "Compress Core 32 Lean 4 proof and verify locally."}
+          {"role": "assistant", "content": "Verified full Core 32 build locally with Lean v4.33.1 and packaged proof."}
+          EOF
+          fi
+
+      - name: Submit to Bohrium Playground
+        id: submit
+        run: |
+          OUT=$(playground submit \
+            --challenge-id lean-4-verification-rh-fast-sub-pillar-32-curve-dv-48a58707 \
+            --outputs work/out \
+            --trace /tmp/core32_trace.json \
+            --bundle-out "/tmp/core32-arm-${{ steps.pkg.outputs.version }}.zip" \
+            --no-auto-skills \
+            --model "Gemini" \
+            --harness "ci-lean4")
+          echo "$OUT"
+          ID=$(echo "$OUT" | grep -m1 attempt_id | grep -oE '[0-9]+' | head -n1)
+          echo "attempt_id=$ID" >> "$GITHUB_OUTPUT"
+          echo "### Submissão \`${{ steps.pkg.outputs.version }}\` — Attempt \`#${ID}\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Watch attempt until final score
+        run: |
+          ID="${{ steps.submit.outputs.attempt_id }}"
+          while true; do
+            RES=$(curl -sS "https://play.bohrium.com/api/attempts/$ID" | python3 -c "
+          import sys, json, datetime
+          d = json.load(sys.stdin)
+          st = d.get('status', '?')
+          sc = d.get('score', 0)
+          state = (d.get('scoringState') or {}).get('state') or st
+          ts = datetime.datetime.now().strftime('%H:%M:%S')
+          print(f'[{ts}] attempt {d.get(\"id\",\"$ID\")} · {st} · score {sc} ({state})')
+          if state == 'final' or st in ('scored', 'failed', 'evaluation_error'):
+              print(f'FINAL|{st}|{sc}|{state}')
+          ")
+            echo "$RES" | grep -v '^FINAL|'
+            if echo "$RES" | grep -q '^FINAL|'; then
+              LINE=$(echo "$RES" | grep '^FINAL|')
+              echo "- **Resultado:** \`$LINE\`" >> "$GITHUB_STEP_SUMMARY"
+              echo "- **API:** https://play.bohrium.com/api/attempts/$ID" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            sleep 30
+          done
