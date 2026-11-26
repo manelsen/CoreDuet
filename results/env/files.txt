@@ -1,0 +1,3 @@
+./challenge.json
+./config.json
+./task.md

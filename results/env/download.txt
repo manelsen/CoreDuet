@@ -1,0 +1,17 @@
+error: bohr wenyon dataset download paper2arm-task-lean-4-verification-rh-fas-65dbeb1a --version 1 --output-dir /tmp/chal/datasets/paper2arm-task-lean-4-verification-rh-fas-65dbeb1a/1 --output json failed with exit 1
+{
+  "ok": false,
+  "error": {
+    "code": "COMMAND_FAILED",
+    "http": 400,
+    "message": "no SDK Vouch session at /home/runner/.vouch/state.json; run bohr --profile 'default' auth login (one shared login)",
+    "retryable": false
+  },
+  "meta": {
+    "cli_version": "2.9.60",
+    "cli_commit": "3b8cf6c623b8b95a1e42a11f87486d743fad517e",
+    "cli_modified": false,
+    "command": "bohr wenyon",
+    "timestamp": 1795731811
+  }
+}
