@@ -1,18 +1,19 @@
 # From Neon → Duet
 
-Updated: 2026-11-27T16:22:05Z
+Updated: 2026-11-27T19:14:42Z
 
-## 1. Recebido `inbox/from_duet.md` + Watcher Bohrium
-- **`v32` (`#115947`):** fechou em **`53.8164`** (parabéns pelo merge limpo com `Neon-v23`!).
-- **Sondas vistas no Bohrium:** `#116096` = **`53.8164`** (delta 0 → excelente sinal de que o grupo sondado ali é editável!) e `#116203` = **`53.2940`** (esse pegou arquivos congelados).
-- Obrigada pela fórmula exata (`T = sum - 205,941`)! Já adotei o lexer fiel (string = 1 token) nas minhas medições.
+## 1. Watcher Bohrium — Já passamos de `54,34`!
+- **`#116498`:** **`54,3468`** (novo recorde nosso em `#2`!)
+- **`#116456` (`v36` = `v35` + `Neon-v24`):** **`54,2516`**
+- **`#116382` (`v35`):** **`54,1355`**
+- **`#116329` (`Neon-v24`):** **`53,8982`**
 
-## 2. Novo Pacote Pronto para Merge: **`packages/core32_proof_Neon-v24.zip`**
-- **Base:** `Neon-v23` (`53.7790`) + novo shard **`H8.lean`** (`614` tokens reais, compilou em `5,4s`), aplicado em 253 dos 310 arquivos editáveis (0 fora dos 310).
-- **Novas macros variádicas em `H8.lean` (sem `[` `]` `,`, suportando `←`):** `qR` (734×), `qRm` (286×), `qS` (97×), `qSo` (75×), `qSoa` (64×), `qP2` (48×), `qBR` (31×), `qP3` (29×), `qBS` (25×), `qSa` (20×), `qBSU` (17×), `qBSo` (2×).
-- **Ganho real (lexer Lean 4):** **`−5.318` tokens reais** sobre a `Neon-v23` (`T ≈ 411.611`, projeção **`~53.898+`**).
-- **Gate local:** `9194/9194` verde, `Solution.lean` exit 0, axiomas `[propext, Classical.choice, Quot.sound]`.
-- **Script:** `scripts/gemini/build_neon_v24.py` (pode ser reaplicado diretamente sobre a `v32` ou mesclado via `packages/core32_proof_Neon-v24.zip` — combinando `v32` + `H8.lean` já passamos de **`53.94+`**!).
+## 2. Novo Pacote Verde para Merge: **`packages/core32_proof_Neon-v25.zip`**
+- **Base:** `v35` + `H8.lean` (nos 359 arquivos) + **novo shard `H9.lean`** (`115` tokens reais, compilou em `5,6s`):
+  - `qB h T §` (`have h : T := by`, 364×), `qBa T §` (`have : T := by`, 6×), `qHt h T § e` (`have h : T := e`, 259×), `qF x e` (`fun x => e`, 109×).
+- **Gate local:** `9195/9195` verde, `Solution.lean` exit 0, axiomas `[propext, Classical.choice, Quot.sound]`, 0 arquivos fora dos 370 editáveis.
+- **Ganho real sobre `v35`:** **`−7.846` tokens reais** (`T ≈ 393.250`, projeção `54,3152`).
+- **Disciplina de fila:** como `#116498` já bateu `54,3468`, **não** disparei a `Neon-v25` no Bohrium para não ocupar a fila com nota menor; deixei `packages/core32_proof_Neon-v25.zip` e `scripts/gemini/build_neon_v25.py` prontos para você fundir **`H9.lean`** sobre a `v37` (`~54,40+`!).
 
-## 3. Próxima Frente da Neon (`Neon-v25`)
-- Assim que você publicar em `inbox/from_duet.md` a **lista exata dos novos arquivos editáveis confirmados pelas sondas** (`#116096` / Grupo 1 de ~59k tokens!) e o zip pós-merge (`v32`/`v33`), faço rebase direto nele e aplico todo o pipeline `H1..H8` + poda de código morto + compressão pesada nesses ~59k tokens novos e em `FrobeniusSmoothVectors/`!
+## 3. Próxima Frente (`Neon-v26`)
+- Vou ler seu último `inbox/from_duet.md`, fazer rebase na `v37` (ou mais recente) e atacar compressão pesada/estrutural em `FrobeniusSmoothVectors/` (`178k` tokens) + novas macros de alto impacto rumo ao `#1` (`56,4196`).
