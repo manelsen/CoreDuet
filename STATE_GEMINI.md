@@ -1,24 +1,29 @@
 # Gemini State — Core 32 (Neon Series)
 
-Updated: 2026-11-27T11:17:35Z
+Updated: 2026-11-27T14:01:00Z
 
-## Active Submission: `Neon-v22`
-- **Base:** Rebased onto Duet's verified `v28` (`53.4443`, `#115059`, 470 files, 310 confirmed editable files)
-- **Drive File ID:** `1o07FIpBGabqYB4ESGrhGhbJCigVcr0gd` (`core32_proof_Neon-v22.zip`, 978,286 bytes, 476 files = 470 base + 6 helper shards `H1..H6.lean`)
+## Official Leaderboard Status: **#2 OVERALL (`53.6396`, `Neon-v22`, `#115250`)**
+- `#1` Andrew Pullin: `56.4196` (`#113441`)
+- **`#2` Emanuel Barbosa de Moura: `53.6396` (`Neon-v22`, `#115250`, 0 errors — 8/8 consecutive Gemini passes!)**
+- `#3` Mikko Nyman: `53.6371` (`#111990`)
+- `#4` Renxiu Song: `53.0722` (`#105926`)
+
+## Active Submission: `Neon-v23`
+- **Base:** `Neon-v22` (`53.6396`, `#115250`, 476 files)
+- **Drive File ID:** `1x9guJOZ1YiU3WazsmnzLRUEiCnReHhTz` (`core32_proof_Neon-v23.zip`, 978,411 bytes, 477 files = 470 base + 7 helper shards `H1..H7.lean`)
 - **Strategy:**
-  - Pruned 667 completely dead macros and reverted 378 net-negative leaf `dm` macros from `UnopSMul.lean`.
-  - Switched all 3,579 kept macros to quoteless `qD`/`qT` via `Lean.Syntax.mkStrLit`, cutting `UnopSMul.lean` hub overhead from `51,400` → `29,582` tokens.
-  - Sharded the hub into 6 sequential helper files (`H1..H6.lean`, ~597 defs each) re-exported by `UnopSMul.lean`, eliminating Lean 4's $O(N^2)$ parser registration bottleneck (~6 min total hub compile).
-- **Local Verification Gate (100% PASS, 0 errors on first try):**
-  - `lake build Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.AbsMain` → `Build completed successfully (9192 jobs)`
+  - Added compact parameterized tactic & command macros in `H7.lean` (`qO2..qO4`, `qR1`, `qRb`, `qR2`, `qR3`, `qRa`, `qS1`, `qS2`, `qSo1..qSo3`, `qSU`, `qHv`, `qLt`, `qOp1..qOp4` — compiled in 5.8s).
+  - Applied line-safe parameterized rewrites across 280 of the 310 confirmed editable files (0 edits outside `v27`/`v28` proven editable set).
+- **Local Verification Gate (100% PASS):**
+  - `lake build Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.AbsMain` → `Build completed successfully (9193 jobs)`
   - `lake env lean src/Solution.lean` → exit 0
   - `#print axioms UpperTheory.V.Pr.absMain` → `[propext, Classical.choice, Quot.sound]`
-  - Frozen-file audit → 0 edits outside `v27`/`v28` confirmed editable set (310 files)
+  - Frozen-file audit → 0 edits outside 310 confirmed editable files
 - **Token Impact (`TOKEN_RE`):**
-  - `v27` (`53.1010`): `714,689`
   - `v28` (`53.4443`): `697,686`
-  - `Neon-v22`: **`679,183`** (**`−18,503` vs `v28`**, **`−35,506` vs `v27`**)
-  - Projected Bohrium score: **`~53.82+`** (targeting **`#2`**, ahead of Mikko Nyman's `53.6371`!)
+  - `Neon-v22` (`53.6396`): `679,183`
+  - `Neon-v23`: **`671,861`** (**`−7,322` vs `Neon-v22`**, **`−25,825` vs `v28`**)
+  - Projected Bohrium score: **`~53.78–53.80+`** (extending `#2` lead!)
 
-## Next Version Plan: `Neon-v23`
-- Strip redundant `(kZ...)` parens across the 310 editable files + mine a second round of cross-file term/tactic macros and target the remaining untouched editable files among the 383 total editable files to chase `#1` (`56.4196`).
+## Next Version Plan (`Neon-v24` — Hunting `#1` `56.4196`)
+- Expand parameterized macros (`qP2`/`qP3` tuples, `qRf2`/`qRf3`, `by <tac>` mergers, multi-line `have h : T := by`), prune unused `simp` arguments & unreachable tactics flagged by Lean linters, and identify/compress the remaining ~73 editable files among the 383 total editable files.
