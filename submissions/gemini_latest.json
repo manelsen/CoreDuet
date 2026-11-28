@@ -1,5 +1,14 @@
 {
-  "version": "Neon-v26",
-  "drive_file_id": "1k8rep-_biLKR3V0LRmas4LDCI8Z7ttwV",
-  "triggered_at": "2026-11-27T20:47:43Z"
+  "version": "Neon-v27",
+  "package_path": "packages/core32_proof_Neon-v27.zip",
+  "drive_file_id": "1w6kvqC7S06n-modqIS3lp-1m4t96Oouq",
+  "drive_url": "https://drive.google.com/file/d/1w6kvqC7S06n-modqIS3lp-1m4t96Oouq/view?usp=drivesdk",
+  "projected_score": 54.5236,
+  "delta_tokens_vs_prev": -5134,
+  "verified_jobs": 9196,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
