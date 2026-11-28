@@ -1,5 +1,7 @@
 {
-  "version": "Neon-v27",
-  "drive_file_id": "1w6kvqC7S06n-modqIS3lp-1m4t96Oouq",
-  "triggered_at": "2026-11-28T03:42:29Z"
+  "version": "Neon-v28",
+  "package_path": "packages/core32_proof_Neon-v28.zip",
+  "projected_score": 54.6302,
+  "delta_tokens_vs_prev": -3887,
+  "triggered_at": "2026-11-28T11:17:53Z"
 }
