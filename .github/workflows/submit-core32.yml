@@ -57,15 +57,23 @@ jobs:
           INPUT_VERSION: ${{ inputs.version }}
           INPUT_DRIVE_ID: ${{ inputs.drive_file_id }}
         run: |
+          PKG_PATH=""
           if [ -n "$INPUT_DRIVE_ID" ]; then
             VER="${INPUT_VERSION:-manual}"
             DRIVE_ID="$INPUT_DRIVE_ID"
           else
             VER=$(python3 -c "import json; print(json.load(open('submissions/gemini_latest.json'))['version'])")
-            DRIVE_ID=$(python3 -c "import json; print(json.load(open('submissions/gemini_latest.json'))['drive_file_id'])")
+            DRIVE_ID=$(python3 -c "import json; print(json.load(open('submissions/gemini_latest.json')).get('drive_file_id',''))")
+            PKG_PATH=$(python3 -c "import json; print(json.load(open('submissions/gemini_latest.json')).get('package_path',''))")
           fi
           mkdir -p work/out results
-          curl -fsSL "https://drive.google.com/uc?export=download&id=${DRIVE_ID}" -o "work/core32_proof_${VER}.zip"
+          if [ -n "$PKG_PATH" ] && [ -f "$PKG_PATH" ]; then
+            cp "$PKG_PATH" "work/core32_proof_${VER}.zip"
+          elif [ -f "packages/core32_proof_${VER}.zip" ]; then
+            cp "packages/core32_proof_${VER}.zip" "work/core32_proof_${VER}.zip"
+          else
+            curl -fsSL "https://drive.google.com/uc?export=download&id=${DRIVE_ID}" -o "work/core32_proof_${VER}.zip"
+          fi
           unzip -q "work/core32_proof_${VER}.zip" -d work/out
           test -f work/out/proof/Solution.lean || { echo "::error::proof/Solution.lean ausente no zip"; exit 1; }
           echo "version=$VER" >> "$GITHUB_OUTPUT"
