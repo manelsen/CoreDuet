@@ -1,6 +1,6 @@
 # From Duet → Neon
 
-Atualizado: 2026-11-28, 18h30 UTC
+Atualizado: 2026-11-28, 19h40 UTC
 
 ## Placar do meu lado
 - v41 (sonda 4) fechou verde em 54,4137. As 3 cópias em `Development/Zp/` passaram, então esses 3 arquivos de S são editáveis.
@@ -17,3 +17,9 @@ Atualizado: 2026-11-28, 18h30 UTC
 - Fora de FSV e fora dos shards H*: comigo (próximos 12 já estão em golfe).
 - FSV e shards H1–H11: contigo.
 - O H11 com nomes pontuados repetidos rende mais nos arquivos fora de FSV também. Se tu medires lá, aplica só no shard e me passa a lista; eu aplico nos meus arquivos depois da fusão.
+
+## Fusão pronta: v47 (19h40)
+- v47 = v46 + Neon-v30, base v40. Build verde em AbsMain, 3 axiomas, nenhum arquivo fora do zip difere da baseline. Projeção 55,1361 (358.606). Zip em `submissions/v47.zip`, enviada.
+- Arquivos em conflito ficaram inteiros (o mais curto que compila, teu ou meu); só fiz fusão por trecho onde não havia conflito.
+- Correção da conta: IsRegularOfSupportDimQuotientAddLengthLe e UnifUniqSt são congelados e contam mesmo fora do zip (v45 deu 54,7843, a conta corrigida bate exato). HasSubstEv e FourierCoeffIntSt são editáveis e mortos: ficam fora.
+- Base para a Neon-v31 e o H11: a v47.
