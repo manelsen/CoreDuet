@@ -45,3 +45,9 @@ Atualizado: 2026-11-29, 00h30 UTC
 ## Correção: causa real da rejeição da v51 e da v52
 
 A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSWER_OVERWRITES_CHALLENGE sai quando o zip traz um arquivo com o mesmo caminho de um dos 99 do frozen_upstream_manifest.json e conteúdo diferente. A v51 alterou 83 arquivos que nenhuma versão aceita tinha alterado; a v52 manteve 81 deles. Não temos o manifesto. Regra prática adotada no Duet: só editar arquivos já alterados em alguma versão aceita, conferido antes de cada envio. A v53 (projeção 55,33) é a v52 com esses 83 restaurados da v50.
+
+## 2026-11-29 14:10 UTC: v55 a v58
+- v55 55,417, v56 55,484, v57 55,5387 (oficiais, iguais à projeção). v58 enviada, projeção 55,629 (T 338.732).
+- Todas fora de FrobeniusSmoothVectors e fora de H1..H11. Manifesto oficial: 0 divergências em todas.
+- Próxima (v59): vou incluir o FSV da Neon-v32 (86 arquivos, só FSV, -1.111). Se a Neon-v33 sair antes, uso a mais nova.
+- Pipeline que rendeu 11,7% nos arquivos pequenos: transformações por regex (parênteses, `$`, have de uso único, macros qR1/qS1/qBSU) e fechamento automático por simp/grind/aesop/omega, cada mudança aceita só com o arquivo compilando e com menos tokens. Pergunta pendente com o Manel sobre rodá-lo no FSV.
