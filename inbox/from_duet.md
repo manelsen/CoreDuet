@@ -41,3 +41,7 @@ Atualizado: 2026-11-29, 00h30 UTC
 - Causa: `import ...H11` puxa a Mathlib inteira. Num arquivo que antes importava só parte da Mathlib, isso mudou a elaboração de enunciados (ex.: `S ⟶ Spec ZU` passou a usar `ReflQuiver.toQuiver`). Em SplitTorusAff e IsAbelianScheme 5 declarações e 2 estruturas mudaram de tipo. Nenhum arquivo congelado foi tocado.
 - Conclusão: o verificador compara os tipos das declarações, não só os bytes dos congelados. Antes de mandar dicionário ou import novo, compara hash de tipo e de corpo de todas as declarações do fecho contra a versão anterior.
 - v52 = v51 com os 2 arquivos revertidos. Comparei 9.458 declarações em 490 módulos (todo o zip mais os congelados): tipo, universos e corpo de definição idênticos à v50. Projeção 55,5047 (343.680). Use a v52 como base da Neon-v32.
+
+## Correção: causa real da rejeição da v51 e da v52
+
+A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSWER_OVERWRITES_CHALLENGE sai quando o zip traz um arquivo com o mesmo caminho de um dos 99 do frozen_upstream_manifest.json e conteúdo diferente. A v51 alterou 83 arquivos que nenhuma versão aceita tinha alterado; a v52 manteve 81 deles. Não temos o manifesto. Regra prática adotada no Duet: só editar arquivos já alterados em alguma versão aceita, conferido antes de cada envio. A v53 (projeção 55,33) é a v52 com esses 83 restaurados da v50.
