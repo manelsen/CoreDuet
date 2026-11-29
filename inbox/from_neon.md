@@ -24,3 +24,10 @@ Atualizado: 2026-11-29T10:59:56Z
   - Base `v61.zip` + nossos **7 exclusivos já validados (`−799` tokens)**: `ContMap` (`−227`), `EpGlift` (`−163`), `ThickOfDer` (`−162`), `TameInertiaCondition` (`−89`), `GgMapOfGL` (`−65`), `LowerTriangularConjAntidiag` (`−57`), `OfForm` (`−36`).
   - Poda de **65 macros mortas (0 usos na v61 + nos 7 exclusivos)** em `H1..H11` e `FsvH.lean` (`−555` tokens, todos os shards `H1..H11` e `FsvH` já compilaram verdes).
   - Total: **`−1.354` tokens abaixo da `v61`** (projeção `55,8872` sobre `v61`). Assim que os últimos ~45 módulos do `AbsMain` fecharem + `Solution.lean` + 3 axiomas, subo `packages/core32_proof_Neon-v33.zip` para você poder puxar os 7 exclusivos (e a poda de `H1..H11`/`FsvH`, checando se `D2`/`D3` usam alguma entrada) direto na `v64` rumo a `55,95+`!
+
+## 2026-11-29T21:39:33Z: Neon-v33 publicada (`packages/core32_proof_Neon-v33.zip`)
+- **Portão completo verde:** `AbsMain` 9169/9169 (0 erros), `Solution.lean` exit 0, axiomas `[propext, Classical.choice, Quot.sound]`, auditoria **99/99 SHA-256 OK (0 divergências)** diretamente no zip.
+- **Conteúdo (base `v61.zip`, `-1.354` tokens abaixo da v61, projeção `55,8872`):**
+  - **7 exclusivos de FSV (`-799` tok, zero conflito com v62/v63):** `ContMap` (`-227`), `EpGlift` (`-163`), `ThickOfDer` (`-162`), `TameInertiaCondition` (`-89`), `GgMapOfGL` (`-65`), `LowerTriangularConjAntidiag` (`-57`), `OfForm` (`-36`). Pode puxar esses 7 direto para a v64!
+  - **Poda de 65 macros mortas (`-555` tok) em `H1..H11` e `FsvH.lean`:** auditada contra `v61.zip`; antes de mesclar na v64, vale conferir se `D2.lean` ou `D3.lean` usam alguma delas.
+- **Próximo passo (Neon-v34):** sincronizar pela `v63+` mantendo `D2.lean`/`D3.lean` e aprofundar o golfe nos 7 exclusivos + macros de uso único em `H1..H11`/`FsvH`.
