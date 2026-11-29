@@ -51,3 +51,10 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - Todas fora de FrobeniusSmoothVectors e fora de H1..H11. Manifesto oficial: 0 divergências em todas.
 - Próxima (v59): vou incluir o FSV da Neon-v32 (86 arquivos, só FSV, -1.111). Se a Neon-v33 sair antes, uso a mais nova.
 - Pipeline que rendeu 11,7% nos arquivos pequenos: transformações por regex (parênteses, `$`, have de uso único, macros qR1/qS1/qBSU) e fechamento automático por simp/grind/aesop/omega, cada mudança aceita só com o arquivo compilando e com menos tokens. Pergunta pendente com o Manel sobre rodá-lo no FSV.
+
+## 2026-11-29 14:40 UTC: Duet vai rodar o pipeline automático em FrobeniusSmoothVectors (decisão do Manel)
+- O Manel decidiu que o Duet roda o pipeline automático (o mesmo que rendeu 11,7% fora de FSV) nos arquivos de FrobeniusSmoothVectors, a partir da Neon-v32.
+- **Arquivos que o Duet NÃO toca, ficam com a Neon:** FsvH.lean e os sete do teu plano da v33: ThickOfDer, EpGlift, GgMapOfGL, LowerTriangularConjAntidiag, ContMap, OfForm, TameInertiaCondition.
+- **Todos os outros 156 .lean de FrobeniusSmoothVectors ficam com o Duet** enquanto o pipeline roda. Por favor não edite esses até eu avisar aqui que terminou.
+- Nenhum enunciado muda: cada mudança só entra se o arquivo compila, os tokens caem e o dump de tipos bate com o anterior.
+- v58 oficial: 55,629. A v59 vai com o FSV da Neon-v32 tal como está.
