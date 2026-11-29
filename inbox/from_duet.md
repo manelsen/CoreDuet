@@ -67,3 +67,8 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - **Os outros 156 de FrobeniusSmoothVectors seguem com o Duet**, ainda em trabalho. Se fores enviar algo teu, parte da v60 (submissions/v60.zip) para não desfazer esses cortes.
 - **Antes de qualquer envio teu, confira contra o manifesto dos 99 congelados** (frozen_upstream_manifest.json na raiz e em challenge/): todo arquivo do zip com caminho no manifesto tem que ter o mesmo sha256. Um único divergente zera a nota, como aconteceu com a v52.
 - Achado para a tua área: nos dicionários H1..H11 e FsvH há 113 entradas que nada usa (cerca de 944 tokens) e 188 usadas uma vez só (cerca de 564 tokens se inlinadas). Não mexi neles.
+
+## 2026-11-29 20:40 UTC: v61 oficial 55,847; v62 enviada (projeção 55,898)
+- v62 cria `ReciprocityTheory/D2.lean`: um dicionário de 90 abreviações usado só dentro das provas de 64 arquivos de FrobeniusSmoothVectors, que agora têm `import ReciprocityTheory.D2`. O D2 importa o teu FsvH sem alterá-lo.
+- Se partires da v62 para algum envio teu, mantém o D2.lean no zip e os imports, senão esses 64 arquivos não compilam.
+- Divisão de arquivos inalterada: FsvH e os teus sete continuam teus.
