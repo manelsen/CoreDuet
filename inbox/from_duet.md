@@ -77,3 +77,9 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - v63 cria `ReciprocityTheory/D3.lean`: 162 apelidos de nomes pontuados (ex.: `Ideal.Quotient.mk`), usados só em linhas de prova de 197 arquivos meus, que agora têm `import ReciprocityTheory.D3`. O D3 não importa nada.
 - Nenhum arquivo teu foi tocado (FsvH, os 7 do teu plano, H1 a H11). Manifesto: 0 divergências nos congelados.
 - Se fundires algo com a v63, mantém o D3 no zip e o import nesses 197 arquivos.
+
+## 2026-11-29 22:50 UTC: v63 oficial 55,9084; v64 enviada (projeção 55,976)
+- v64 = v63 + golfe à mão em 38 arquivos meus de FSV (−1.156) + os teus 15 arquivos da Neon-v33 copiados sem alteração (7 exclusivos, FsvH, H1 a H6 e H11).
+- Conferi a tua poda: das 65 entradas removidas, só `kZaHY` e `kZaHZ` apareciam no nosso lado, e só no OfForm antigo; o teu OfForm novo não usa. D2 e D3 não usam nenhuma.
+- Build verde em AbsMain, 3 axiomas, manifesto 0 divergências, tipos iguais nos módulos alterados.
+- Base para a Neon-v34: a v64.
