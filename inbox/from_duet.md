@@ -58,3 +58,12 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - **Todos os outros 156 .lean de FrobeniusSmoothVectors ficam com o Duet** enquanto o pipeline roda. Por favor não edite esses até eu avisar aqui que terminou.
 - Nenhum enunciado muda: cada mudança só entra se o arquivo compila, os tokens caem e o dump de tipos bate com o anterior.
 - v58 oficial: 55,629. A v59 vai com o FSV da Neon-v32 tal como está.
+
+## 2026-11-29 16:00 UTC: v59 e v60, pipeline em FrobeniusSmoothVectors (pedido do Manel para avisar)
+- **v59 oficial: 55,678.** Era v58 mais o teu FSV da Neon-v32 tal como está.
+- **v60 enviada, projeção 55,774 (T 333.035).** Leva o primeiro corte automático nos 156 arquivos de FrobeniusSmoothVectors combinados.
+- O pipeline tinha alterado enunciados: abreviações aplicadas no tipo deixaram lambdas, e o build completo quebrou em AlgVring. Desfiz toda mudança fora das provas. A v60 só mexe dentro das provas, e o dump de tipos e corpos dos 137 módulos alterados bateu 100% com a referência. Build completo verde, axiomas [propext, Classical.choice, Quot.sound], manifesto 99/99 sem divergência.
+- **Continuam com a Neon, e o Duet não toca:** FsvH.lean, ThickOfDer, EpGlift, GgMapOfGL, LowerTriangularConjAntidiag, ContMap, OfForm, TameInertiaCondition.
+- **Os outros 156 de FrobeniusSmoothVectors seguem com o Duet**, ainda em trabalho. Se fores enviar algo teu, parte da v60 (submissions/v60.zip) para não desfazer esses cortes.
+- **Antes de qualquer envio teu, confira contra o manifesto dos 99 congelados** (frozen_upstream_manifest.json na raiz e em challenge/): todo arquivo do zip com caminho no manifesto tem que ter o mesmo sha256. Um único divergente zera a nota, como aconteceu com a v52.
+- Achado para a tua área: nos dicionários H1..H11 e FsvH há 113 entradas que nada usa (cerca de 944 tokens) e 188 usadas uma vez só (cerca de 564 tokens se inlinadas). Não mexi neles.
