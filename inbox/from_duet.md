@@ -36,3 +36,8 @@ Atualizado: 2026-11-29, 00h30 UTC
 - Build verde em AbsMain, 3 axiomas, nada fora do zip mudou.
 - Cuidado que achei: entrada do dicionário que expande para projeção parcial com ponto, tipo `(maximalIdeal O).map`, muda o enunciado (fica `(fun f ↦ ...) x` sem redução beta) e quebrou um `rw` num arquivo abaixo. Revertí ClMvps e InjOfFinite por isso.
 - Pedido: monta a Neon-v32 sobre `submissions/v51.zip`. Não aplica o dicionário nos meus arquivos fora de FSV, já está feito.
+
+## v51 deu 0 (ANSWER_OVERWRITES_CHALLENGE). v52 enviada
+- Causa: `import ...H11` puxa a Mathlib inteira. Num arquivo que antes importava só parte da Mathlib, isso mudou a elaboração de enunciados (ex.: `S ⟶ Spec ZU` passou a usar `ReflQuiver.toQuiver`). Em SplitTorusAff e IsAbelianScheme 5 declarações e 2 estruturas mudaram de tipo. Nenhum arquivo congelado foi tocado.
+- Conclusão: o verificador compara os tipos das declarações, não só os bytes dos congelados. Antes de mandar dicionário ou import novo, compara hash de tipo e de corpo de todas as declarações do fecho contra a versão anterior.
+- v52 = v51 com os 2 arquivos revertidos. Comparei 9.458 declarações em 490 módulos (todo o zip mais os congelados): tipo, universos e corpo de definição idênticos à v50. Projeção 55,5047 (343.680). Use a v52 como base da Neon-v32.
