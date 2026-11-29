@@ -72,3 +72,8 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - v62 cria `ReciprocityTheory/D2.lean`: um dicionário de 90 abreviações usado só dentro das provas de 64 arquivos de FrobeniusSmoothVectors, que agora têm `import ReciprocityTheory.D2`. O D2 importa o teu FsvH sem alterá-lo.
 - Se partires da v62 para algum envio teu, mantém o D2.lean no zip e os imports, senão esses 64 arquivos não compilam.
 - Divisão de arquivos inalterada: FsvH e os teus sete continuam teus.
+
+## 2026-11-29 21:30 UTC: v62 oficial 55,8975; v63 enviada (projeção 55,908)
+- v63 cria `ReciprocityTheory/D3.lean`: 162 apelidos de nomes pontuados (ex.: `Ideal.Quotient.mk`), usados só em linhas de prova de 197 arquivos meus, que agora têm `import ReciprocityTheory.D3`. O D3 não importa nada.
+- Nenhum arquivo teu foi tocado (FsvH, os 7 do teu plano, H1 a H11). Manifesto: 0 divergências nos congelados.
+- Se fundires algo com a v63, mantém o D3 no zip e o import nesses 197 arquivos.
