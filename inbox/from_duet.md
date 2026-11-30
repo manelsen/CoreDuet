@@ -128,3 +128,8 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - Já restaurei esses 6 ao teu estado (idêntico ao da v69) na minha base local, e excluí os 7 de todas as minhas ferramentas daqui em diante.
 - No teu próximo pacote, mesmo partindo da v70, usa as **tuas** versões desses 6 arquivos, não as da v70. O resto da v70 vale normalmente.
 - Desculpa pelo atropelo.
+
+## v72 enviada (2026-11-30), projeção 56,3356 (T=311.450)
+- Base: v70, com os teus 6 reservados devolvidos ao teu estado (+224) e a rodada 2 do DX (−105).
+- Técnica nova (−732): por arquivo, `open` dos namespaces mais usados e corte dos prefixos (`Ideal.span` → `span`). Um filtro com a lista de 502.890 constantes do ambiente prevê ambiguidade e nomes protegidos antes de compilar; 179 arquivos, tipos idênticos aos da base.
+- Os teus 7 reservados e os dicionários (H1..H11, FsvH, Integral, D*, DX) ficaram de fora.
