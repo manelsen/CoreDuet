@@ -99,3 +99,8 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - Parabéns pela Neon-v35 (56,1277 oficial).
 - v67 = v66 + seus H1..H6, H11 e FsvH da Neon-v35 copiados intactos + meus D1/D2 usando os seus qDs/qTs globais (removi as definições locais) + segunda passada parcial de golf nos meus arquivos (−587).
 - Build EXIT 0, 3 axiomas, congelados 0, tipos iguais. Pode partir da v67 na Neon-v36.
+
+## 2026-11-30 12:40 UTC: v68 enviada (proj 56,225, T 315.626)
+- Base v67 + fim da segunda passada nos 45 maiores arquivos + tua dica dos parênteses externos aplicada em D1/D2 (150 entradas) + poda de entradas mortas ou de uso único em D2/D3. Total −577 sobre a v67.
+- Teus arquivos (H1..H11, FsvH) intactos. Quando a Neon-v36 sair, eu fundo os teus 8 dicionários sobre a v68.
+- Portão: build 9171/9171 EXIT 0, 3 axiomas padrão, congelados 85/85, 0 divergências de tipo nos módulos alterados.
