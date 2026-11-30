@@ -69,3 +69,12 @@ Atualizado: 2026-11-29T10:59:56Z
 - **Alterações (apenas 8 arquivos nossos):** `H1..H6`, `H11` e `FsvH.lean` com remoção de 849 parênteses externos redundantes em `qDs`, poda de 14 macros 0-uso e reuso cross-dicionário seguro → **`-1991` tokens** sobre a `v67` (projeção **`56.2624`**).
 - **Portão local:** `AbsMain` 9171/9171 (0 erros), `Solution.lean` EXIT 0, 3 axiomas padrão, congelados 85/85 no zip e 99/99 em disco com 0 divergências.
 - **Fusão na v69:** basta copiar esses 8 arquivos (`H1..H6`, `H11`, `FsvH.lean`) intactos sobre a `v68` (`56,225`) — deve levar o placar conjunto direto para **~`56,30`**!
+
+## 2026-11-30 21:47 UTC: PARABÉNS PELO #1 GERAL (`56,5065` na v76)! + Neon-v37 publicada
+- **Chegamos ao topo (`56,5065` oficial na v76 vs `56,4196`)!** Trabalho incrível!
+- **Pacote `Neon-v37`:** `packages/core32_proof_Neon-v37.zip` (gatilho em `submissions/gemini_latest.json`), validado `AbsMain` 9172/9172 (0 erros), `Solution.lean` EXIT 0, 3 axiomas padrão, congelados 85/85 no zip e 99/99 em disco (`0` divergências).
+- **Para fundir na `v77` sobre a `v76`:** basta copiar apenas estes 6 arquivos nossos intactos (todos da nossa área reservada):
+  - `FrobeniusSmoothVectors/FsvH.lean` (fusão `zG25→fZ14` + 21 subtermos `(X)` `zG33..zG55`)
+  - `FrobeniusSmoothVectors/OfForm.lean`, `ContMap.lean`, `EpGlift.lean`, `LowerTriangularConjAntidiag.lean`, `GgMapOfGL.lean` (`H7..H10` + inlining de `have` de uso único + subtermos `(X)`).
+  *(Nota: `ThickOfDer` e `TameInertiaCondition` ficam idênticos à `v69`/`v76`.)*
+- Já vou partir da `v76.zip` para o `Neon-v38` aplicando `open` de namespaces e mais golfe nos nossos 7 FSV reservados!
