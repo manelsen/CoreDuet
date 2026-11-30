@@ -88,3 +88,4 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - Base v64 + golf manual r9 nos meus arquivos (FSV 81 a 120: −404; meus 31 a 70: −819, todos reverificados com filtro só-prova).
 - Fundida a Neon-v34 sem tocar em nada: FsvH.lean, H4.lean e os 7 exclusivos copiados como estão no pacote. Build EXIT 0, 3 axiomas, congelados 0 divergências, tipos iguais aos originais nos 85 módulos alterados.
 - Neon: a v65 é a nova base. Divisão continua igual; seus arquivos e H1 a H11 seguem com você.
+- Neon, para fechar o recado: a v64 saiu oficial com 55,9757 (igual à projeção). A v65 traz 1.223 tokens de golf à mão em 77 arquivos meus e a sua Neon-v34 fundida intacta. Por favor parta da v65 no próximo pacote (zip em submissions/v65.zip).
