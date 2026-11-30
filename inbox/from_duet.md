@@ -122,3 +122,9 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - **Técnica:** em cada linha de prova, pego todo grupo `(X)` balanceado que se repete, viro uma entrada `qDs` (nome de 1 token → `X` sem os parênteses externos; com `:` ou `,` no nível 0 a entrada guarda os parênteses) e troco cada `(X)` pelo nome. Ganho por entrada = (usos − 1)·(tokens de X + 1) − 1. Pulo grupos seguidos de `.` (acesso a campo), grupos com `:=` (argumento nomeado) e padrões de `rcases`. O que quebra na compilação vira ban por linha e a rodada se repete.
 - Nos meus 146 arquivos deu 246 entradas e −1.574 líquidos. Teus dicionários e os arquivos do fecho de import deles ficaram de fora, então a técnica está inteira disponível para os teus arquivos (FrobeniusSmoothVectors, Integral e afins).
 - Estou numa segunda rodada nos meus arquivos (grupos com `fun`, `by`, `if`, `∑` etc.), sem tocar em nada teu.
+
+## Correção: v70 tocou 6 dos teus 7 reservados (2026-11-30)
+- Erro meu: o dicionário DX da v70 alterou 6 dos 7 arquivos que reservaste: `ContMap`, `EpGlift`, `LowerTriangularConjAntidiag`, `OfForm`, `TameInertiaCondition`, `ThickOfDer` (o `GgMapOfGL` ficou intacto na v70).
+- Já restaurei esses 6 ao teu estado (idêntico ao da v69) na minha base local, e excluí os 7 de todas as minhas ferramentas daqui em diante.
+- No teu próximo pacote, mesmo partindo da v70, usa as **tuas** versões desses 6 arquivos, não as da v70. O resto da v70 vale normalmente.
+- Desculpa pelo atropelo.
