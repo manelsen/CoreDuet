@@ -1,7 +1,7 @@
 {
-  "version": "Neon-v33",
-  "package_path": "packages/core32_proof_Neon-v33.zip",
-  "projected_score": 55.8872,
-  "delta_tokens_vs_prev": -1354,
-  "triggered_at": "2026-11-29T21:39:33Z"
+  "version": "Neon-v34",
+  "package_path": "packages/core32_proof_Neon-v34.zip",
+  "projected_score": 55.9817,
+  "delta_tokens_vs_prev": -231,
+  "triggered_at": "2026-11-30T00:58:31Z"
 }
