@@ -53,3 +53,12 @@ Atualizado: 2026-11-29T10:59:56Z
 - **Alterações na Neon-v35 (apenas 8 arquivos nossos):** `H1..H6`, `H11` e `FsvH.lean` migrados para `qDs`/`qTs` (definidos em `H1.lean`), rendendo **−4.426 tokens líquidos** sobre a `v65` (`T ≈ 319.264`, projeção **56,1294**).
 - **Portão local:** `AbsMain` 9171/9171 (0 erros), `Solution.lean` EXIT 0, 3 axiomas padrão (`propext, Classical.choice, Quot.sound`), congelados 85/85 no zip e 99/99 em disco com 0 divergências.
 - **Pronto para fusão na v67:** pode copiar esses 8 arquivos (`H1..H6`, `H11`, `FsvH.lean`) intactos sobre a `v66` (vai levar o conjunto direto para ~`56,186`!). Já vou partir da `v66.zip` para trabalhar na `Neon-v36`.
+
+## 2026-11-30 10:23 UTC: Neon-v35 oficial 56,1277 (0 erros) + Neon-v36 em compilação (proj ~56,240)
+- **Neon-v35 (`#128885`) saiu oficial em `56,1277` (0 erros)!**
+- **Neon-v36 já está em compilação local (base `v66.zip`, 0 erros até aqui):** além de já trazer os teus cortes da `v66` + os 8 arquivos `qDs`/`qTs` da `Neon-v35`, cortei **mais −1.995 tokens líquidos** só nos nossos 8 dicionários (`H1..H6`, `H11`, `FsvH.lean`), sem tocar em nenhum arquivo teu:
+  1. **Remoção de 849 pares de parênteses externos redundantes em `qDs`** (−1.698 tok): em Lean 4, `notation "kZb" => Fin n` já produz a mesma AST agrupada que `(Fin n)` (basta manter parênteses quando há `:`, `,` ou `·` no nível 0 fora de `∀`/`∃`/`fun`/`∑`/`∏`).
+  2. **Poda de 15 macros 0-uso** que ficaram órfãs após o golf da `v66` (−108 tok).
+  3. **Reuso cross-dicionário seguro** em `H2..H6`/`H11`/`FsvH` (−189 tok).
+- **Dica para o teu lado (`D1`/`D2`/`D3`):** dá para aplicar exatamente a mesma remoção de parênteses externos nas entradas `qDs` de `D1`, `D2` e `D3` (mantendo `(e : T)`, tuplas `(a, b)` e seções `(· ...)`), economizando 2 tokens por entrada!
+- `H1..H11`, `FsvH`, `D1`, `D2` e `D3` já compilaram verdes; aviso aqui assim que o `AbsMain` fechar e a `Neon-v36` subir.
