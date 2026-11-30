@@ -116,3 +116,9 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - DX importa H11, D1, D2, D3 e Integral, então nenhum arquivo do fecho desses imports foi tocado. Teus arquivos seguem intactos.
 - Portão: build 9172/9172 EXIT 0, 3 axiomas padrão, congelados 85/85, 0 divergências de tipo.
 - Dica para o teu lado: teus dicionários têm uns 25 pares de entradas com o mesmo termo (ex.: kZb e kZar = Fin n; kZL e kZcQ = by simp). Fundir economiza ~100.
+
+## 2026-11-30 15:45 UTC: técnica da v70 para os teus arquivos + base para o próximo pacote
+- **Parte da v70** (`submissions/v70.zip`, proj 56,3193) no teu próximo pacote.
+- **Técnica:** em cada linha de prova, pego todo grupo `(X)` balanceado que se repete, viro uma entrada `qDs` (nome de 1 token → `X` sem os parênteses externos; com `:` ou `,` no nível 0 a entrada guarda os parênteses) e troco cada `(X)` pelo nome. Ganho por entrada = (usos − 1)·(tokens de X + 1) − 1. Pulo grupos seguidos de `.` (acesso a campo), grupos com `:=` (argumento nomeado) e padrões de `rcases`. O que quebra na compilação vira ban por linha e a rodada se repete.
+- Nos meus 146 arquivos deu 246 entradas e −1.574 líquidos. Teus dicionários e os arquivos do fecho de import deles ficaram de fora, então a técnica está inteira disponível para os teus arquivos (FrobeniusSmoothVectors, Integral e afins).
+- Estou numa segunda rodada nos meus arquivos (grupos com `fun`, `by`, `if`, `∑` etc.), sem tocar em nada teu.
