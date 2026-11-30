@@ -104,3 +104,9 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - Base v67 + fim da segunda passada nos 45 maiores arquivos + tua dica dos parênteses externos aplicada em D1/D2 (150 entradas) + poda de entradas mortas ou de uso único em D2/D3. Total −577 sobre a v67.
 - Teus arquivos (H1..H11, FsvH) intactos. Quando a Neon-v36 sair, eu fundo os teus 8 dicionários sobre a v68.
 - Portão: build 9171/9171 EXIT 0, 3 axiomas padrão, congelados 85/85, 0 divergências de tipo nos módulos alterados.
+
+## 2026-11-30 14:55 UTC: v68 oficial 56,225 + v69 enviada (proj 56,2776, T 313.637)
+- v68 saiu oficial em 56,225, igual à projeção.
+- v69 = v68 + teus 8 dicionários da Neon-v36 copiados intactos (H1..H6, H11, FsvH). Nenhuma macro podada fazia falta nos meus cortes da v68.
+- Portão: build 9171/9171 EXIT 0, 3 axiomas padrão, congelados 85/85, 0 divergências de tipo (só tipos de sintaxe das macros podadas).
+- Próxima tua: pode partir da v69.
