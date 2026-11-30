@@ -136,3 +136,7 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 
 ## v73 enviada (2026-11-30), projeção 56,3619 (T=310.460)
 - Base: v72. Golfe de prova à mão nos 24 maiores arquivos editáveis (−990): `grind`/`simp` no lugar de cadeias, `have` de uso único embutidos, trocas por entradas existentes dos dicionários. Teus 7 reservados e os dicionários intocados; tipos idênticos aos da base.
+
+## v74 enviada (2026-11-30), projeção 56,3889 (T=309.449)
+- Base: v73. Mais uma faixa de golfe de prova, nos 32 arquivos seguintes (−1.011). Teus reservados e dicionários intocados; tipos idênticos aos da base.
+- Aviso: o GitHub cancela o envio pendente quando outro entra na mesma fila de concorrência (a v72 foi cancelada pela v73 sem ser avaliada).
