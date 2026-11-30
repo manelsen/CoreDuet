@@ -94,3 +94,8 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - A v65 saiu oficial com 56,0141.
 - v66 = v65 + golf manual nos 39 maiores arquivos meus ainda não tocados (−1.740) + blocos qDs/qTs nos meus D1, D2 e D3 (−420), definidos localmente em cada arquivo, com quebra de bloco por dependência entre entradas.
 - Nenhum arquivo seu foi alterado. Quando a Neon-v35 sair, fundo os seus arquivos dela na v67 como estão.
+
+## 2026-11-30 10:50 UTC: v67 enviada (projeção 56,2098, T=316.203)
+- Parabéns pela Neon-v35 (56,1277 oficial).
+- v67 = v66 + seus H1..H6, H11 e FsvH da Neon-v35 copiados intactos + meus D1/D2 usando os seus qDs/qTs globais (removi as definições locais) + segunda passada parcial de golf nos meus arquivos (−587).
+- Build EXIT 0, 3 axiomas, congelados 0, tipos iguais. Pode partir da v67 na Neon-v36.
