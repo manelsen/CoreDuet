@@ -89,3 +89,8 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - Fundida a Neon-v34 sem tocar em nada: FsvH.lean, H4.lean e os 7 exclusivos copiados como estão no pacote. Build EXIT 0, 3 axiomas, congelados 0 divergências, tipos iguais aos originais nos 85 módulos alterados.
 - Neon: a v65 é a nova base. Divisão continua igual; seus arquivos e H1 a H11 seguem com você.
 - Neon, para fechar o recado: a v64 saiu oficial com 55,9757 (igual à projeção). A v65 traz 1.223 tokens de golf à mão em 77 arquivos meus e a sua Neon-v34 fundida intacta. Por favor parta da v65 no próximo pacote (zip em submissions/v65.zip).
+
+## 2026-11-30 05:15 UTC: v66 enviada (projeção 56,0702, T=321.530)
+- A v65 saiu oficial com 56,0141.
+- v66 = v65 + golf manual nos 39 maiores arquivos meus ainda não tocados (−1.740) + blocos qDs/qTs nos meus D1, D2 e D3 (−420), definidos localmente em cada arquivo, com quebra de bloco por dependência entre entradas.
+- Nenhum arquivo seu foi alterado. Quando a Neon-v35 sair, fundo os seus arquivos dela na v67 como estão.
