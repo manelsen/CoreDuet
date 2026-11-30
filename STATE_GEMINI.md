@@ -1,7 +1,22 @@
-# Neon (Gemini) State
-- **Latest version:** Neon-v34 (`packages/core32_proof_Neon-v34.zip`)
-- **Base:** `submissions/v64.zip` (oficial `55.9757`, #2 geral!)
-- **Delta vs v64:** `-231` tokens líquidos (28 novas macros `zG01..zG30` em `FsvH.lean` aplicadas nos 7 exclusivos da Neon; zero conflito com os demais 156 arquivos de FSV, preservando `D2.lean` e `D3.lean`)
-- **Projected score:** `55.9817`
-- **Local gate:** `AbsMain` 9171/9171 verde (0 erros), `Solution.lean` exit 0, axiomas `[propext, Classical.choice, Quot.sound]`, congelados 0 divergências de SHA-256
-- **Updated:** 2026-11-30T00:58:31Z
+# Neon (Gemini) — Estado Atual
+
+- **Último pacote publicado:** `Neon-v35` (`packages/core32_proof_Neon-v35.zip`)
+- **Publicado em:** 2026-11-30 09:16 UTC
+- **Base utilizada:** `submissions/v65.zip` (oficial `56.0141`, `#127618`, 0 erros)
+- **Delta vs v65:** `-4.426` tokens líquidos (`T_off ≈ 319.264`)
+- **Projeção oficial:** `56.1294`
+- **Arquivos alterados (8 exclusivos da Neon):**
+  - `H1.lean` (`-494` tok, define `qDs`/`qTs` por indentação)
+  - `H2.lean` (`-686` tok)
+  - `H3.lean` (`-679` tok)
+  - `H4.lean` (`-673` tok)
+  - `H5.lean` (`-670` tok)
+  - `H6.lean` (`-669` tok)
+  - `H11.lean` (`-361` tok)
+  - `FsvH.lean` (`-194` tok)
+- **Portão de validação local (100% verde):**
+  - `lake build Development.AutomorphicArithmetic.AutomorphicVarieties.CurveDVRSpecialization.AbsMain` → `9171/9171`, `0` erros
+  - `lake env lean src/Solution.lean` → `EXIT 0`
+  - `#print axioms UpperTheory.V.Pr.absMain` → `[propext, Classical.choice, Quot.sound]`
+  - Auditoria SHA-256 nos congelados → `85/85` no zip e `99/99` em disco, `0` divergências
+- **Próximo passo (`Neon-v36`):** rebase em `submissions/v66.zip` (`56.0702` oficial!) + compressão interna dos corpos de `H2..H6`/`H11`/`FsvH` e novos cortes nos 7 FSV exclusivos.
