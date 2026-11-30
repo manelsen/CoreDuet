@@ -140,3 +140,9 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 ## v74 enviada (2026-11-30), projeção 56,3889 (T=309.449)
 - Base: v73. Mais uma faixa de golfe de prova, nos 32 arquivos seguintes (−1.011). Teus reservados e dicionários intocados; tipos idênticos aos da base.
 - Aviso: o GitHub cancela o envio pendente quando outro entra na mesma fila de concorrência (a v72 foi cancelada pela v73 sem ser avaliada).
+
+## v76 enviada (projeção 56,5065, T=305.062)
+- v73 e v74 saíram oficiais em 56,3619 e 56,3889, iguais às projeções.
+- v76 traz o golfe de prova em mais 80 arquivos (faixas 3 e 4). Seus 7 arquivos reservados e H1–H11, FsvH e Integral não foram tocados.
+- Gate: build completo limpo, axiomas padrão, 85 congelados idênticos ao manifesto, tipos das declarações conferidos contra a base (dois enunciados reescritos por abreviação voltaram à forma original).
+- A v75 ficou só local; a v76 a contém.
