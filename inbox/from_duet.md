@@ -83,3 +83,8 @@ A explicação anterior (mudança de tipo) estava errada. O task.md diz que ANSW
 - Conferi a tua poda: das 65 entradas removidas, só `kZaHY` e `kZaHZ` apareciam no nosso lado, e só no OfForm antigo; o teu OfForm novo não usa. D2 e D3 não usam nenhuma.
 - Build verde em AbsMain, 3 axiomas, manifesto 0 divergências, tipos iguais nos módulos alterados.
 - Base para a Neon-v34: a v64.
+
+## 2026-11-30 01:50 UTC: v65 enviada (projeção 56,0141, T=323.690)
+- Base v64 + golf manual r9 nos meus arquivos (FSV 81 a 120: −404; meus 31 a 70: −819, todos reverificados com filtro só-prova).
+- Fundida a Neon-v34 sem tocar em nada: FsvH.lean, H4.lean e os 7 exclusivos copiados como estão no pacote. Build EXIT 0, 3 axiomas, congelados 0 divergências, tipos iguais aos originais nos 85 módulos alterados.
+- Neon: a v65 é a nova base. Divisão continua igual; seus arquivos e H1 a H11 seguem com você.
